@@ -1,0 +1,152 @@
+# Techni Biomédica — Reglas permanentes del proyecto
+
+Estas reglas son **obligatorias** para todo desarrollo futuro. No se negocian ni se omiten por conveniencia. Ante conflicto entre velocidad y seguridad/identidad, priorizar seguridad e identidad visual.
+
+---
+
+## 1. Stack Oficial del Proyecto
+
+- **Framework:** Next.js (App Router) con TypeScript estricto.
+  - `strict: true` en `tsconfig.json`.
+  - Prohibido usar `any`. Preferir tipos explícitos, `unknown` + narrowing, o genéricos tipados.
+- **Estilos:** Tailwind CSS + variables CSS exactas de la marca (ver sección 2). No reemplazar tokens por valores arbitrarios.
+- **Base de datos y Auth:** Supabase.
+  - PostgreSQL con **Row Level Security (RLS) obligatorio** en todas las tablas con datos de usuario o comerciales.
+  - Supabase Auth con cookies HttpOnly vía `@supabase/ssr`.
+- **Validación:** Zod en **todos** los endpoints y Server Actions. Ningún input de usuario entra al dominio sin esquema Zod validado en servidor.
+- **Deploy:** Netlify.
+  - Plugin: `@netlify/plugin-nextjs`.
+  - Node **22** fijado en `netlify.toml` (`NODE_VERSION` / `environment`).
+
+No introducir frameworks, ORMs, auth providers ni UI kits alternativos sin decisión explícita de arquitectura documentada. El stack oficial es la única base permitida por defecto.
+
+---
+
+## 2. Identidad Visual Oficial (No alterar)
+
+### Tokens exactos (CSS variables)
+
+```css
+--navy: #07152a;        /* base oscura / hero / texto principal */
+--navy-soft: #101f36;   /* variante oscura / cards dark */
+--navy-muted: #526179;  /* texto secundario */
+--red: #d11e32;         /* CTA primario */
+--red-bright: #ef3548;  /* acentos / highlights */
+--cyan: #54d0ce;        /* status dots / focus / indicadores técnicos */
+--paper: #f4f6f9;       /* fondo claro */
+--white: #ffffff;       /* superficies */
+--line: #e2e7ee;        /* bordes */
+```
+
+No cambiar hex, nombres ni semántica de estos tokens. Extensiones de paleta deben derivar de estos valores y documentarse.
+
+### Tipografía
+
+- `Inter` cargada con `next/font/google`.
+- No usar stacks genéricos por defecto sin Inter.
+
+### Estilos por superficie
+
+- **Sitio público y Portal Clientes:** ingeniería médica moderna, sobria, limpia, mobile-first. Priorizar claridad, confianza y accesibilidad.
+- **Panel Admin (`/comercial/*`):** modo oscuro de alta densidad B2B basado en `--navy` y `--navy-soft`. Rápido, operativo, sin ornamentación de marketing.
+
+### Idioma
+
+- 100% **español rioplatense profesional**: "vos", "consultá", "escribinos", "hacé", etc.
+- Tono profesional, técnico y cercano. Evitar español de España ("tú/usted" genérico de UI) y anglicismos innecesarios en copy de producto.
+
+---
+
+## 3. Reglas Estrictas de Seguridad (Zero Trust / OWASP Top 10)
+
+### Cero secretos hardcodeados
+
+- **JAMÁS** escribir en código fuente ni en archivos trackeados por Git:
+  - contraseñas, tokens, API keys, credenciales de admin;
+  - `SUPABASE_SERVICE_ROLE_KEY` u otras service keys;
+  - secrets de rate limiting, webhooks o terceros.
+- Todo secreto vive **exclusivamente** en variables de entorno de servidor:
+  - local: `.env.local` (nunca commitear);
+  - producción: Environment Variables de Netlify.
+- Prefijos `NEXT_PUBLIC_*` solo para valores seguros de cliente (URL/anon key públicas). Nunca service role ni secrets.
+
+### RBAC real + RLS obligatorio
+
+- Ocultar botones o rutas en React **NO es seguridad**.
+- Toda ruta `/comercial/*` y toda API/Server Action de administración debe:
+  1. Verificar sesión en el **servidor** (middleware + validación en handler / Server Component / Server Action).
+  2. Verificar rol `admin` en el servidor.
+  3. Estar respaldada por políticas **RLS** en PostgreSQL.
+- Ningún usuario puede auto-asignarse el rol `admin` (ni vía signup, update de perfil, ni API pública).
+- El rol `client` nunca obtiene datos ni acciones de administración.
+
+### Rate Limiting obligatorio
+
+Implementar rate limiting **del lado del servidor** en:
+
+- login;
+- registro;
+- recuperación de contraseña;
+- contacto público;
+- solicitud de cotización.
+
+Objetivo: mitigar fuerza bruta, credential stuffing y abuso de formularios.
+
+### Anti-enumeración
+
+- En login y recuperación de contraseña: **jamás** revelar si un usuario o correo existe.
+- Respuestas siempre con mensajes neutros y tiempos de respuesta lo más consistentes posible.
+
+### Validación y sanitización
+
+- Validar **todo** input de usuario con Zod en servidor.
+- Proteger contra XSS, SQLi, CSRF y Open Redirects.
+- Validar siempre que las URLs de redirección sean **internas** (allowlist de paths relativos del sitio).
+- No confiar en validación solo de cliente.
+
+### Headers HTTP de seguridad
+
+Mantener configurados, como mínimo:
+
+- Content-Security-Policy (CSP)
+- Strict-Transport-Security (HSTS)
+- X-Frame-Options
+- X-Content-Type-Options
+- Referrer-Policy
+- Permissions-Policy
+
+### Aislamiento de datos comerciales
+
+Los siguientes datos **jamás** deben filtrarse en respuestas públicas ni en cuentas con rol `client`:
+
+- costos, márgenes, comisiones;
+- precios internos de lista;
+- datos del CRM / pipeline / notas internas;
+- cualquier artefacto del módulo comercial/ROI.
+
+### Manejo seguro de errores
+
+- Nunca exponer al cliente: stack traces, nombres de tablas, queries, ni errores crudos de Postgres.
+- Loguear detalle en servidor; devolver mensajes genéricos y códigos HTTP apropiados al cliente.
+
+---
+
+## 4. Protocolo de Trabajo
+
+Al finalizar **cada** tarea, entregar siempre un resumen breve con:
+
+1. **Archivos creados/modificados**
+2. **Verificaciones ejecutadas** (`npm run build`, lint / typecheck) y su resultado
+3. **Variables de entorno requeridas** (si aplica), sin valores secretos
+
+Si algo no pudo verificarse, indicarlo explícitamente.
+
+---
+
+## Principios de implementación
+
+- Preferir Server Components, Server Actions y middleware para límites de confianza.
+- Cliente solo para UI interactiva; la autorización y la mutación sensible ocurren en servidor.
+- Migraciones SQL / políticas RLS versionadas y revisadas antes de aplicar en producción.
+- Cambios de seguridad o de auth se tratan como críticos: no dejar TODOs abiertos en controles de acceso.
+)

@@ -1,0 +1,12 @@
+# Parent workspace safety net — never commit secrets or installers
+**/.env
+**/.env.*
+!**/.env.example
+**/techni-admin-bootstrap-note.txt
+node_modules/
+.next/
+.netlify/
+*.iso
+*.exe
+*.zip
+.cursor/
