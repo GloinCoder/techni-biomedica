@@ -23,16 +23,19 @@ export function validateUploadFile(
   const mime = file.type;
 
   if (kind === "equipment-image") {
-    if (!IMAGE_MIME.has(mime) || !IMAGE_EXT.has(ext === "jpg" ? "jpg" : ext)) {
+    const normalizedExt = ext === "jpeg" ? "jpg" : ext;
+    const mimeOk = !mime || IMAGE_MIME.has(mime);
+    if (!mimeOk || !IMAGE_EXT.has(normalizedExt)) {
       return { ok: false, error: "Solo se permiten JPG, PNG o WEBP." };
     }
     if (file.size > 5 * 1024 * 1024) {
       return { ok: false, error: "La imagen supera el máximo de 5 MB." };
     }
-    return { ok: true, ext: ext === "jpeg" ? "jpg" : ext, bucket: "equipment-media" };
+    return { ok: true, ext: normalizedExt, bucket: "equipment-media" };
   }
 
-  if (!PDF_MIME.has(mime) || !PDF_EXT.has(ext)) {
+  const pdfMimeOk = !mime || PDF_MIME.has(mime);
+  if (!pdfMimeOk || !PDF_EXT.has(ext)) {
     return { ok: false, error: "Solo se permiten PDF." };
   }
   if (file.size > 15 * 1024 * 1024) {

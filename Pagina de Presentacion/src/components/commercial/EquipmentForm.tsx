@@ -277,6 +277,97 @@ export function EquipmentForm({ initial = null }: EquipmentFormProps) {
         </label>
       </div>
 
+      <section className="upload-panel" aria-labelledby="media-title">
+        <div className="upload-panel-head">
+          <div>
+            <h2 id="media-title">Fotos y documentos</h2>
+            <p>
+              Subí al menos una imagen para que el equipo no quede en blanco en
+              el catálogo público. JPG, PNG o WEBP · máx. 5 MB.
+            </p>
+          </div>
+          {uploading ? <span className="upload-status">Subiendo…</span> : null}
+        </div>
+
+        <div className="upload-grid">
+          <label className="upload-drop">
+            <strong>Imagen del equipo</strong>
+            <span>Elegí un archivo o arrastralo acá</span>
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              disabled={uploading}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) void uploadFile("equipment-image", file);
+                e.currentTarget.value = "";
+              }}
+            />
+          </label>
+          <label className="upload-drop">
+            <strong>Brochure PDF</strong>
+            <span>Ficha pública descargable</span>
+            <input
+              type="file"
+              accept="application/pdf"
+              disabled={uploading}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) void uploadFile("brochure", file);
+                e.currentTarget.value = "";
+              }}
+            />
+          </label>
+          <label className="upload-drop">
+            <strong>Pre-instalación PDF</strong>
+            <span>Documento privado del portal</span>
+            <input
+              type="file"
+              accept="application/pdf"
+              disabled={uploading}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) void uploadFile("preinstall-doc", file);
+                e.currentTarget.value = "";
+              }}
+            />
+          </label>
+        </div>
+
+        {imageUrls.length ? (
+          <div className="media-preview">
+            {imageUrls.map((url) => (
+              <figure key={url}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={url} alt="" />
+                <button
+                  type="button"
+                  className="btn-com-danger"
+                  onClick={() =>
+                    setImageUrls((current) =>
+                      current.filter((item) => item !== url),
+                    )
+                  }
+                >
+                  Quitar
+                </button>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <p className="upload-empty">
+            Todavía no hay fotos cargadas. Sin imagen, el catálogo muestra un
+            placeholder técnico.
+          </p>
+        )}
+
+        <p className="upload-meta">
+          Brochure: {brochureUrl || "—"}
+          <br />
+          Pre-instalación: {preinstallUrl || "—"}
+        </p>
+      </section>
+
       <div>
         <label>Highlights</label>
         <div className="list-editor">
@@ -415,76 +506,6 @@ export function EquipmentForm({ initial = null }: EquipmentFormProps) {
             </button>
           </div>
         </div>
-      </div>
-
-      <div className="panel-card">
-        <h2>Archivos (Storage)</h2>
-        <div className="com-grid-3">
-          <label>
-            Imágenes del equipo
-            <input
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              disabled={uploading}
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) void uploadFile("equipment-image", file);
-              }}
-            />
-          </label>
-          <label>
-            Brochure PDF (público)
-            <input
-              type="file"
-              accept="application/pdf"
-              disabled={uploading}
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) void uploadFile("brochure", file);
-              }}
-            />
-          </label>
-          <label>
-            Pre-instalación PDF (privado)
-            <input
-              type="file"
-              accept="application/pdf"
-              disabled={uploading}
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) void uploadFile("preinstall-doc", file);
-              }}
-            />
-          </label>
-        </div>
-        <div className="media-preview" style={{ marginTop: 12 }}>
-          {imageUrls.map((url) => (
-            <figure key={url}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={url} alt="" />
-              <button
-                type="button"
-                className="btn-com-danger"
-                style={{
-                  position: "absolute",
-                  right: 4,
-                  top: 4,
-                  minHeight: 24,
-                  padding: "0 6px",
-                  fontSize: 11,
-                }}
-                onClick={() =>
-                  setImageUrls((current) => current.filter((item) => item !== url))
-                }
-              >
-                Quitar
-              </button>
-            </figure>
-          ))}
-        </div>
-        <p className="comercial-lead" style={{ marginBottom: 0 }}>
-          Brochure: {brochureUrl || "—"} · Preinstall: {preinstallUrl || "—"}
-        </p>
       </div>
 
       <div className="panel-card private-only">

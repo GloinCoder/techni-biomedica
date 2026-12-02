@@ -15,7 +15,7 @@ export const instant = false;
 export const metadata: Metadata = {
   title: "Equipamiento",
   description:
-    "Catálogo de equipamiento médico y odontológico. Representación oficial de GBA y Tridiagnos con respaldo técnico en Mendoza y cobertura nacional.",
+    "Catálogo completo TriDiagnos: tomografía, resonancia, angiografía, ecografía, densitometría, mamografía, odontología, monitores, estética y accesorios. Respaldo técnico desde Mendoza.",
 };
 
 type PageProps = {
@@ -69,21 +69,17 @@ async function CatalogContent({ searchParams }: PageProps) {
       <aside className="catalog-banner">
         <div>
           <h2>
-            ¿Tenés un equipo analógico? Digitalizá tu sala actual con un Panel
-            DR sin cambiar el generador
+            ¿Necesitás TC, densitometría, ultrasonido o CBCT odontológico?
           </h2>
           <p>
-            Convertí tu sala fija a digital con Flat Panel 43×43, imagen
-            inmediata y flujo DICOM, manteniendo la inversión del generador
-            existente.
+            Líneas Neusoft, OsteoSys, CHISON y Owandy con representación
+            TriDiagnos: instalación, capacitación y servicio técnico desde
+            Mendoza con cobertura nacional.
           </p>
         </div>
         <div className="catalog-banner-actions">
-          <Link
-            className="btn-cyan"
-            href="/equipamiento?specialty=Digitalizacion_DR"
-          >
-            Ver digitalización DR
+          <Link className="btn-cyan" href="/equipamiento?brand=Tridiagnos">
+            Ver línea TriDiagnos
           </Link>
           <a
             className="btn-primary"
@@ -106,14 +102,11 @@ export default function EquipamientoPage({ searchParams }: PageProps) {
       <main>
         <section className="catalog-hero">
           <div className="catalog-hero-inner">
-            <span className="section-kicker" style={{ color: "#54d0ce" }}>
-              CATÁLOGO COMERCIAL
-            </span>
-            <h1>Equipamiento médico y odontológico con respaldo técnico real</h1>
+            <h1>Catálogo de equipamiento médico</h1>
             <p>
-              Representación oficial de <strong>GBA</strong> y{" "}
-              <strong>Tridiagnos</strong>. Instalación, capacitación y servicio
-              técnico desde Mendoza, con soporte en todo el país.
+              Cartera completa TriDiagnos: TC, resonancia, angiografía,
+              ecografía, densitometría, mama, RX, odontología, monitores,
+              estética y accesorios. Instalación y servicio desde Mendoza.
             </p>
             <div className="catalog-hero-brands">
               <span className="catalog-chip">GBA</span>

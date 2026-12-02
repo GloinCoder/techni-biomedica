@@ -1,127 +1,151 @@
 .propuesta-page {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top right, rgba(84, 208, 206, 0.16), transparent 40%),
-    linear-gradient(180deg, #ffffff 0%, var(--paper) 45%, #eef3f8 100%);
+  background: var(--paper);
   color: var(--navy);
 }
 
 .propuesta-shell {
-  width: min(980px, calc(100% - 28px));
+  width: min(920px, calc(100% - 28px));
   margin: 0 auto;
-  padding: 28px 0 64px;
+  padding: 36px 0 72px;
 }
 
 .propuesta-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  align-items: flex-start;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(7, 21, 42, 0.08);
-  margin-bottom: 22px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: end;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
 }
 
 .propuesta-brand {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   align-items: center;
 }
 
 .propuesta-brand img {
-  width: 148px;
+  width: 140px;
   height: auto;
 }
 
 .propuesta-brand strong {
   display: block;
-  font-size: 18px;
-  letter-spacing: -0.03em;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.propuesta-brand span {
+  color: var(--navy-muted);
+  font-size: 12px;
 }
 
 .propuesta-meta {
   text-align: right;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--navy-muted);
 }
 
 .propuesta-meta .quote-no {
   color: var(--navy);
+  font-family: var(--font-plex-mono), monospace;
   font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
 }
 
 .prop-expired {
   margin: 0 0 18px;
   padding: 12px 14px;
-  border-radius: 10px;
-  background: rgba(209, 30, 50, 0.1);
-  border: 1px solid rgba(209, 30, 50, 0.25);
+  border: 1px solid rgba(209, 30, 50, 0.35);
+  background: rgba(209, 30, 50, 0.06);
   color: var(--red);
+  font-size: 13px;
   font-weight: 700;
 }
 
 .prop-card {
   background: #fff;
-  border: 1px solid rgba(7, 21, 42, 0.08);
-  border-radius: 14px;
-  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 22px;
   margin-bottom: 14px;
-  box-shadow: 0 10px 30px rgba(7, 21, 42, 0.04);
 }
 
 .prop-card h2 {
-  margin: 0 0 8px;
-  font-size: 16px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--navy-muted);
+  font-weight: 700;
 }
 
 .prop-muted {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   color: var(--navy-muted);
   font-size: 14px;
+  line-height: 1.65;
 }
 
 .prop-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .prop-table th,
 .prop-table td {
-  padding: 10px 8px;
-  border-bottom: 1px solid rgba(7, 21, 42, 0.06);
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--line);
   text-align: left;
+  vertical-align: top;
 }
 
 .prop-table th {
-  font-size: 12px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--navy-muted);
 }
 
+.prop-table td:nth-child(2),
+.prop-table td:nth-child(3),
+.prop-table td:nth-child(4),
+.prop-table th:nth-child(2),
+.prop-table th:nth-child(3),
+.prop-table th:nth-child(4) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-plex-mono), monospace;
+}
+
 .prop-total {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(7, 21, 42, 0.08);
-  font-size: 18px;
-  font-weight: 800;
+  align-items: baseline;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--navy);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .prop-total strong {
-  color: var(--red);
+  color: var(--navy);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
 }
 
 .prop-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .prop-btn,
@@ -131,9 +155,10 @@
   justify-content: center;
   min-height: 46px;
   padding: 0 16px;
-  border-radius: 10px;
-  font-weight: 750;
+  border-radius: 2px;
+  font-weight: 700;
   text-decoration: none;
+  font-size: 13px;
 }
 
 .prop-btn {
@@ -142,52 +167,73 @@
 }
 
 .prop-btn-ghost {
-  background: transparent;
-  border: 1px solid rgba(7, 21, 42, 0.16);
+  border: 1px solid var(--line);
   color: var(--navy);
+  background: #fff;
 }
 
 .prop-roi-controls {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-bottom: 14px;
+  gap: 18px;
+  margin-bottom: 16px;
 }
 
 .prop-roi-controls label {
   display: grid;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 650;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .prop-roi-controls input[type="range"] {
   width: 100%;
 }
 
+.prop-roi-controls strong {
+  color: var(--navy);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 16px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
 .prop-roi-metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 0;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
 }
 
 .prop-roi-metrics article {
-  background: var(--paper);
-  border-radius: 10px;
-  padding: 12px;
+  padding: 14px;
+  border-right: 1px solid var(--line);
+  background: #fff;
+}
+
+.prop-roi-metrics article:last-child {
+  border-right: 0;
 }
 
 .prop-roi-metrics span {
   display: block;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--navy-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .prop-roi-metrics strong {
   display: block;
-  margin-top: 4px;
-  font-size: 18px;
+  margin-top: 6px;
+  font-size: 20px;
+  font-family: var(--font-plex-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 @media (max-width: 760px) {
@@ -201,6 +247,11 @@
 
   .propuesta-meta {
     text-align: left;
+  }
+
+  .prop-roi-metrics article {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .prop-actions {

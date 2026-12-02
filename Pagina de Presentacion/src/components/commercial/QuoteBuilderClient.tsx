@@ -255,7 +255,8 @@ export function QuoteBuilderClient({
                 ...prev,
                 newItem({
                   name: eq.name,
-                  unit_price_usd: Number(eq.list_price_usd ?? 0),
+                  // Precio lo define el comercial; no reutilizar lista interna.
+                  unit_price_usd: 0,
                   equipment_id: eq.id,
                   equipment_slug: eq.slug,
                 }),
@@ -289,7 +290,7 @@ export function QuoteBuilderClient({
                   ...prev,
                   newItem({
                     name: eq.name,
-                    unit_price_usd: Number(eq.list_price_usd ?? 0),
+                    unit_price_usd: 0,
                     equipment_id: eq.id,
                     equipment_slug: eq.slug,
                   }),
@@ -300,7 +301,7 @@ export function QuoteBuilderClient({
               <option value="">Elegir equipo…</option>
               {equipment.map((eq) => (
                 <option key={eq.id} value={eq.id}>
-                  {eq.name} · {formatUsd(Number(eq.list_price_usd ?? 0))}
+                  {eq.name}
                 </option>
               ))}
             </select>

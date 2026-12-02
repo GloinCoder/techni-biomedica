@@ -6,8 +6,14 @@ export type EquipmentSpecialty =
   | "Quirofano"
   | "Mamografia"
   | "Tomografia"
+  | "Resonancia"
+  | "Angiografia"
   | "Ecografia"
+  | "Densimetria"
   | "Odontologia"
+  | "Monitores"
+  | "Estetica"
+  | "Accesorios"
   | "Veterinaria";
 
 /** Campos públicos del catálogo. Nunca incluir pricing. */

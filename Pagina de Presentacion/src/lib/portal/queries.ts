@@ -148,6 +148,8 @@ export async function listClientQuotes(userId: string): Promise<QuoteRow[]> {
       "id, quote_number, items, total_usd, valid_until, status, financing_terms, created_at",
     )
     .eq("client_user_id", userId)
+    .neq("status", "borrador")
+    .neq("status", "draft")
     .order("created_at", { ascending: false });
 
   if (error) {

@@ -165,6 +165,12 @@ export async function getPublicQuoteByToken(
     return null;
   }
 
+  // Borradores nunca son públicos: el cliente solo ve lo que el comercial envió.
+  const status = String(data.status || "");
+  if (status === "borrador" || status === "draft") {
+    return null;
+  }
+
   const accountRaw = data.account as PublicQuoteAccount | PublicQuoteAccount[] | null;
   const account = Array.isArray(accountRaw) ? accountRaw[0] ?? null : accountRaw;
 

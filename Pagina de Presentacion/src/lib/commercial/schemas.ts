@@ -16,8 +16,14 @@ export const EQUIPMENT_SPECIALTIES = [
   "Quirofano",
   "Mamografia",
   "Tomografia",
+  "Resonancia",
+  "Angiografia",
   "Ecografia",
+  "Densimetria",
   "Odontologia",
+  "Monitores",
+  "Estetica",
+  "Accesorios",
   "Veterinaria",
 ] as const;
 

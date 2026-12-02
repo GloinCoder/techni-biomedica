@@ -2,81 +2,60 @@ import { CONTACT } from "@/lib/constants";
 
 export function Coverage() {
   return (
-    <section className="coverage" id="cobertura" aria-labelledby="coverage-title">
-      <div className="coverage-inner">
+    <section
+      className="coverage-report"
+      id="cobertura"
+      aria-labelledby="coverage-title"
+    >
+      <div className="coverage-report-inner">
         <div className="coverage-copy">
-          <span className="section-kicker">CERCA TUYO, EN TODO EL PAÍS</span>
           <h2 id="coverage-title">
-            Donde nos necesitás,
+            Presencia técnica
             <br />
-            <span>ahí estamos.</span>
+            donde opera el equipo.
           </h2>
           <p>
-            Con base en Mendoza, acompañamos a instituciones de salud en todo el
-            país con experiencia técnica y atención cercana.
+            Base en Mendoza con despliegue en Cuyo y soporte en todo el país.
+            Misma referencia comercial y técnica para servicio de campo y
+            proyectos de equipamiento.
           </p>
           <a
-            className="button button-outline"
+            className="btn-solid"
             href={CONTACT.whatsappServiceUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Consultá por tu equipo <span aria-hidden="true">↗</span>
+            Consultar por un equipo
           </a>
         </div>
-        <div className="coverage-points">
-          <div className="coverage-point">
-            <span className="point-marker" aria-hidden="true" />
+
+        <div className="coverage-table" role="list">
+          <div className="coverage-row" role="listitem">
+            <span className="mono">A</span>
             <div>
               <strong>Mendoza</strong>
-              <span>Atención local y regional</span>
+              <p>Atención local, stock técnico y respuesta rápida en Cuyo.</p>
             </div>
           </div>
-          <div className="coverage-point">
-            <span className="point-marker point-marker-red" aria-hidden="true" />
+          <div className="coverage-row" role="listitem">
+            <span className="mono">B</span>
             <div>
               <strong>GBA &amp; Tridiagnos</strong>
-              <span>
-                Representación oficial de equipos de rayos X, alta complejidad y
-                odontología
-              </span>
+              <p>
+                Representación oficial para rayos X, alta complejidad y
+                odontología.
+              </p>
             </div>
           </div>
-          <div className="coverage-point">
-            <span className="point-marker point-marker-light" aria-hidden="true" />
+          <div className="coverage-row" role="listitem">
+            <span className="mono">C</span>
             <div>
               <strong>Argentina</strong>
-              <span>Soporte técnico y provisión en todo el país</span>
+              <p>
+                Instalación, capacitación y servicio técnico con cobertura
+                nacional.
+              </p>
             </div>
-          </div>
-          <div className="coverage-map">
-            <svg
-              viewBox="0 0 120 175"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M105.9 123 107.8 91.5 102.1 77.5 103.1 67.6 94.1 51.6 88.1 14.8 77.7 14.6 73.4 10.1 56.1 18.4 45.8 8 34.3 16.4 19.1 19.7 25.2 35.3 23.5 44.2 31.2 47.7 29.6 71.7 12.2 103.8 17.2 120.1 15.4 128.3 32.4 154 47.3 156.6 49.7 161.2 68.1 167 68.2 122.9 105.9 123Z"
-                fill="#74849A"
-                fillOpacity=".08"
-                stroke="#9EACC0"
-                strokeOpacity=".68"
-                strokeWidth="1.5"
-                strokeDasharray="1 4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="52.2" cy="34.6" r="3" fill="#E52D43" />
-              <circle
-                cx="52.2"
-                cy="34.6"
-                r="8"
-                stroke="#E52D43"
-                strokeOpacity=".55"
-              />
-            </svg>
-            <span className="map-label map-label-mendoza">MENDOZA</span>
           </div>
         </div>
       </div>

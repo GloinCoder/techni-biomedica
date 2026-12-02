@@ -14,8 +14,14 @@ export const SPECIALTY_OPTIONS = [
   { value: "Quirofano", label: "Quirófano" },
   { value: "Mamografia", label: "Mamografía" },
   { value: "Tomografia", label: "Tomografía" },
+  { value: "Resonancia", label: "Resonancia" },
+  { value: "Angiografia", label: "Angiografía" },
   { value: "Ecografia", label: "Ecografía" },
+  { value: "Densimetria", label: "Densitometría" },
   { value: "Odontologia", label: "Odontología" },
+  { value: "Monitores", label: "Monitores" },
+  { value: "Estetica", label: "Estética / Láser" },
+  { value: "Accesorios", label: "Accesorios" },
   { value: "Veterinaria", label: "Veterinaria" },
 ] as const;
 

@@ -22,14 +22,14 @@ export function EquipmentVisual({
   if (imageUrl) {
     return (
       <div
-        className="equipment-visual"
-        style={{ position: "relative", ...(tall ? { minHeight: 320 } : {}) }}
+        className={`equipment-visual${tall ? " is-tall" : ""}`}
       >
         <Image
           src={imageUrl}
           alt={name}
           fill
           sizes="(max-width: 960px) 100vw, 50vw"
+          style={{ objectFit: "cover" }}
         />
       </div>
     );
@@ -38,7 +38,7 @@ export function EquipmentVisual({
   const Icon = specialty === "Digitalizacion_DR" ? Scan : Activity;
 
   return (
-    <div className="equipment-visual" style={tall ? { minHeight: 320 } : undefined}>
+    <div className={`equipment-visual${tall ? " is-tall" : ""}`}>
       <div className="equipment-visual-fallback">
         <Icon size={34} color="#54d0ce" strokeWidth={1.75} aria-hidden="true" />
         <strong>{brandLabel(brand)}</strong>

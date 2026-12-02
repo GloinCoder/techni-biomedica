@@ -23,7 +23,8 @@
   --color-paper: var(--paper);
   --color-white: var(--white);
   --color-line: var(--line);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-plex);
+  --font-mono: var(--font-plex-mono);
 }
 
 * {
@@ -34,12 +35,18 @@ html {
   scroll-behavior: smooth;
 }
 
+::selection {
+  background: rgba(84, 208, 206, 0.28);
+  color: var(--navy);
+}
+
 body {
   margin: 0;
   background: var(--paper);
   color: var(--navy);
-  font-family: var(--font-inter), "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-plex), "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 a {
